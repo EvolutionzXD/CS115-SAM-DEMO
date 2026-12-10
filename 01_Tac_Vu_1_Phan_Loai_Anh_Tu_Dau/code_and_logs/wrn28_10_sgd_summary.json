@@ -1,0 +1,8 @@
+{
+  "model": "WideResNet-28-10",
+  "optimizer": "SGD",
+  "epochs": 200,
+  "best_test_acc": 96.06,
+  "min_test_error": 3.94,
+  "final_test_acc": 96.01
+}

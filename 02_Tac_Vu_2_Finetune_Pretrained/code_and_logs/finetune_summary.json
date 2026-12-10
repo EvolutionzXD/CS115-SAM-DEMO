@@ -1,0 +1,20 @@
+{
+  "model": "ResNet-50 (ImageNet-1K Pretrained)",
+  "dataset": "CIFAR-100 (128x128)",
+  "epochs": 25,
+  "batch_size": 128,
+  "lr": 0.01,
+  "rho": 0.05,
+  "clean": {
+    "sgd_best": 87.29,
+    "sgd_final": 87.26,
+    "sam_best": 88.2,
+    "sam_final": 88.19
+  },
+  "noise20": {
+    "sgd_best": 81.95,
+    "sgd_final": 77.78,
+    "sam_best": 84.27,
+    "sam_final": 80.98
+  }
+}

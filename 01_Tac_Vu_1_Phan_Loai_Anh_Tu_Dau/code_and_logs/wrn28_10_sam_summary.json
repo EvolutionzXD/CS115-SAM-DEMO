@@ -1,0 +1,13 @@
+{
+  "resnet32_noise20": {
+    "sgd_final": 81.51,
+    "sgd_best": 86.02,
+    "sam_final": 88.9,
+    "sam_best": 89.81
+  },
+  "wrn28_10_sam_110ep": {
+    "best_test_acc": 96.45,
+    "min_test_error": 3.55,
+    "final_test_acc": 96.23
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "clean_100ep": {
+    "sgd_acc": 89.12,
+    "sgd_loss": 0.3622,
+    "sgd_lam": 52.29,
+    "sam_acc": 89.43,
+    "sam_loss": 0.3195,
+    "sam_lam": 13.91
+  },
+  "noise20_100ep": {
+    "sgd_acc": 83.47,
+    "sgd_loss": 0.6326,
+    "sam_acc": 85.44,
+    "sam_loss": 0.6196
+  }
+}

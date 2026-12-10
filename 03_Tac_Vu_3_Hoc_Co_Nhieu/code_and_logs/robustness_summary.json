@@ -1,0 +1,20 @@
+{
+  "20": {
+    "sgd_final": 83.13,
+    "sgd_best": 85.98,
+    "sam_final": 89.29,
+    "sam_best": 89.79
+  },
+  "40": {
+    "sgd_final": 69.9,
+    "sgd_best": 81.95,
+    "sam_final": 83.63,
+    "sam_best": 86.32
+  },
+  "60": {
+    "sgd_final": 50.58,
+    "sgd_best": 74.13,
+    "sam_final": 75.11,
+    "sam_best": 81.59
+  }
+}
