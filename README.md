@@ -30,6 +30,7 @@ Tài liệu này phân loại toàn bộ hình ảnh trong thư mục `SLIDE_REA
   - **Nhận xét:** Dù chạy ít epoch hơn gần một nửa (110 vs 200), SAM vẫn vượt SGD **+0.39%** Test Accuracy.
 
 ![WideResNet-28-10 SGD vs SAM trên CIFAR-10](./01_Tac_Vu_1_Phan_Loai_Anh_Tu_Dau/03_wrn28_10_sgd_vs_sam_cifar10.png)
+![CIFAR-10 Dataset Samples (10 Classes)](./01_Tac_Vu_1_Phan_Loai_Anh_Tu_Dau/15_cifar10_dataset_samples.png)
 
 ---
 
@@ -120,6 +121,15 @@ Tài liệu này phân loại toàn bộ hình ảnh trong thư mục `SLIDE_REA
 ![Đường cong Test Accuracy với 20%, 40%, 60% Label Noise](./03_Tac_Vu_3_Hoc_Co_Nhieu/06_robustness_label_noise_20_40_60.png)
 ![Biểu đồ cột tổng hợp và LR Schedule Warmup + Cosine](./03_Tac_Vu_3_Hoc_Co_Nhieu/07_robustness_bar_and_lr_schedule.png)
 
+### Thí nghiệm 3C — Tái hiện Bảng 4 trên Server 156 (`ResNet-32`, `SGD` vs `SAM` vs `Bootstrap + SAM`)
+
+- **Cấu hình (`m-sharpness` micro-batch = 128, `batch_size = 256`, `lr = 0.1`, `wd = 5e-4`, `ρ = 0.1`, `200 epochs`):**
+  - **20% Label Noise:** `SGD` Final = **83.07%** (Best 85.51%) | `SAM` Final = **90.74%** (Best 90.87%) | **`Bootstrap + SAM`** Final = **92.11%** (Best 92.22%, Pseudo-label Clean Acc = 95.9%)
+  - **40% Label Noise:** `SGD` Final = **67.57%** (Best 82.06%) | **`SAM`** Final = **86.86%** (Best 87.42%, **+19.29%** vượt SGD)
+
+![Table 4 Server 156 Learning Curves](./03_Tac_Vu_3_Hoc_Co_Nhieu/16_table4_server156_curves.png)
+![Table 4 Server 156 Summary Bar Chart](./03_Tac_Vu_3_Hoc_Co_Nhieu/17_table4_server156_summary_bar.png)
+
 ---
 
 ### Thí nghiệm 3B — Kiểm tra độ bền trước Nhiễu Trọng Số & Nhiễu Điểm Ảnh Đầu Vào (`ResNet-32`)
@@ -141,8 +151,8 @@ Các file dưới đây là **hình giải thích cơ chế toán học / thuậ
 2. [`02_sam_schematic_and_2d_contour.png`](./00_Ly_Thuyet_Va_Thuat_Toan/02_sam_schematic_and_2d_contour.png) — Sơ đồ minh họa SAM + đường đồng mức 2D.
 3. [`09_sam_pseudocode_4steps_1row.png`](./00_Ly_Thuyet_Va_Thuat_Toan/09_sam_pseudocode_4steps_1row.png) — Tóm tắt 4 bước Algorithm 1 trên 1 hàng.
 4. Thư mục [`algo_steps/`](./00_Ly_Thuyet_Va_Thuat_Toan/algo_steps) (`algo_step0_init.png` → `algo_step4_update.png`) — 5 hình tách rời từng bước theo mã giả Algorithm 1 (chiếu 5 slide liên tiếp).
-5. [`10_1d_oxy_sharp_vs_sam.png`](./00_Ly_Thuyet_Va_Thuat_Toan/10_1d_oxy_sharp_vs_sam.png) — Đồ thị 1D Oxy: cực tiểu nhọn vs cực tiểu phẳng.
+5. [`10_1d_oxy_sharp_vs_sam.png`](./00_Ly_Thuyet_Va_Thuat_Toan/10_1d_oxy_sharp_vs_sam.png), [`10b_1d_oxy_sharp_vs_flat_no_sam.png`](./00_Ly_Thuyet_Va_Thuat_Toan/10b_1d_oxy_sharp_vs_flat_no_sam.png), [`10c_1d_oxy_generalization_gap_only.png`](./00_Ly_Thuyet_Va_Thuat_Toan/10c_1d_oxy_generalization_gap_only.png), [`10d_1d_oxy_pacbayes_decomposition.png`](./00_Ly_Thuyet_Va_Thuat_Toan/10d_1d_oxy_pacbayes_decomposition.png) — Các đồ thị 1D Oxy (Generalization Gap, Sharp vs Flat, phân tách PAC-Bayes).
 6. [`11_3d_xyz_sharp_vs_flat.png`](./00_Ly_Thuyet_Va_Thuat_Toan/11_3d_xyz_sharp_vs_flat.png) & [`11_3d_xyz_sharp_vs_flat_turntable.gif`](./00_Ly_Thuyet_Va_Thuat_Toan/11_3d_xyz_sharp_vs_flat_turntable.gif) — Bề mặt 3D Oxyz (nhọn vs phẳng).
-7. [`12_sharpness_definition_visual.png`](./00_Ly_Thuyet_Va_Thuat_Toan/12_sharpness_definition_visual.png) — Minh họa trực quan định nghĩa Sharpness.
+7. [`12_sharpness_definition_visual.png`](./00_Ly_Thuyet_Va_Thuat_Toan/12_sharpness_definition_visual.png), [`12b_max_neighborhood_loss.png`](./00_Ly_Thuyet_Va_Thuat_Toan/12b_max_neighborhood_loss.png), [`12c_taylor_tangent_plane_3d.png`](./00_Ly_Thuyet_Va_Thuat_Toan/12c_taylor_tangent_plane_3d.png), [`12d_hessian_complexity_on2.png`](./00_Ly_Thuyet_Va_Thuat_Toan/12d_hessian_complexity_on2.png), [`12e_hessian_vector_product_hvp.png`](./00_Ly_Thuyet_Va_Thuat_Toan/12e_hessian_vector_product_hvp.png) — Định nghĩa Sharpness, mặt dốc Taylor 3D, độ phức tạp Hessian $\mathcal{O}(n^2)$ & AutoDiff HVP $\mathcal{O}(n)$.
 8. [`13_4curves_train_test_sgd_vs_sam.png`](./00_Ly_Thuyet_Va_Thuat_Toan/13_4curves_train_test_sgd_vs_sam.png) — 4 đường Train/Test giải thích khoảng cách tổng quát hóa (Generalization Gap).
 
