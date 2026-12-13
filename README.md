@@ -47,7 +47,7 @@ Tổng hợp toàn bộ code, log, số liệu thực nghiệm và hình ảnh m
 
 - **Model:** `EfficientNet-b7` (ImageNet pretrained, freeze BatchNorm stats)
 - **Dataset:** `Flowers-102` (`img_size = 380`)
-- **Hyperparameters:** `1500 steps`, `Batch = 128` (`micro_batch = 16`), `LR = 0.004`, `WD = 1e-5`, `ρ = 0.05`
+- **Hyperparameters & Schedule:** `CosineAnnealingLR` (`1500 steps`), `img_size = 380`, `Batch = 128` (`micro_batch = 16`), `LR = 0.004`, `Momentum = 0.9`, `WD = 1e-5`, `ρ = 0.05` (freeze BatchNorm stats theo Appendix C.2).
 - **Kết quả:**
   - **No-SAM (SGD):** Test Acc = **91.19%** | Test Error = **8.81%**
   - **SAM (`ρ = 0.05`):** Test Acc = **92.94%** | Test Error = **7.06%** (**-1.75% Error**)
