@@ -103,7 +103,12 @@ Tổng hợp toàn bộ code, log, số liệu thực nghiệm và hình ảnh m
     - **SGD:** Test Acc = **89.12%** | Test Loss = **0.3622** | $\lambda_{\max}$ = **52.29** ($\lambda_1/\lambda_5 = 2.98$)
     - **SAM:** Test Acc = **89.43%** | Test Loss = **0.3195** | $\lambda_{\max}$ = **13.91** ($\lambda_1/\lambda_5 = 1.55$) → **$\lambda_{\max}$ giảm 3.76 lần!**
   - **CIFAR-10 + 20% Label Noise (`ρ = 0.10`):** SGD `83.47%` vs SAM `85.44%` (**+1.97%**)
+- **Kết quả đo Mật độ Phổ Hessian $p(\lambda)$ bằng SLQ (Server 156 — `CompactConvNetNoBN`, `318,026` params, `n_v = 10`, `lanczos_steps = 50`, `2,048` mẫu):**
+  - **Epoch 1:** SGD $\lambda_{\max} = 0.12$ ($\lambda_{\max}/\lambda_5 = 1.04$) | SAM $\lambda_{\max} = 0.12$ ($1.04$)
+  - **Epoch 50:** SGD $\lambda_{\max} = 13.68$ ($1.50$) | SAM $\lambda_{\max} = 10.11$ ($1.47$)
+  - **Epoch 100:** SGD $\lambda_{\max} = \mathbf{53.19}$ ($\lambda_{\max}/\lambda_5 = \mathbf{2.15}$, Test Acc `89.26%`) vs SAM $\lambda_{\max} = \mathbf{18.79}$ ($\lambda_{\max}/\lambda_5 = \mathbf{1.69}$, Test Acc `89.44%`) → **$\lambda_{\max}$ của SAM giảm 2.83 lần** và phổ $p(\lambda)$ co gọn sát về 0 hơn hẳn!
 
+![Figure 3 Left Hessian Eigenvalue Density via SLQ](./04_Phan_Tich_Hessian_Va_3D_Landscape/19_fig3_left_hessian_density.png)
 ![CompactConvNetNoBN Acc, Loss & Hessian](./04_Phan_Tich_Hessian_Va_3D_Landscape/compact_01_clean_acc_loss_and_hessian.png)
 ![CompactConvNetNoBN 3D Loss Landscape](./04_Phan_Tich_Hessian_Va_3D_Landscape/compact_02_clean_3d_loss_landscape.png)
 ![CompactConvNetNoBN 20% Label Noise Acc & Loss](./04_Phan_Tich_Hessian_Va_3D_Landscape/compact_03_noise20_acc_and_loss.png)
