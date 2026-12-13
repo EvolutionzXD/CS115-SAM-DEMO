@@ -90,6 +90,14 @@ Tài liệu này phân loại toàn bộ hình ảnh trong thư mục `SLIDE_REA
 ![Finetuning Pretrained ResNet-50 on CIFAR-100 Clean](./02_Tac_Vu_2_Finetune_Pretrained/finetune_c100_clean.png)
 ![Finetuning Pretrained ResNet-50 on CIFAR-100 + 20% Label Noise](./02_Tac_Vu_2_Finetune_Pretrained/finetune_c100_noise20.png)
 
+### Thí nghiệm 2C — Tái hiện Bảng 3: Finetune `EfficientNet-b7` trên `Flowers-102` (`ρ = 0.05`)
+
+- **Cấu hình (`1500 steps`, `img_size = 380`, `batch_size = 128`, `micro_batch = 16`, `lr = 0.004`, `wd = 1e-5`, `ρ = 0.05`):**
+  - **No-SAM (SGD):** Test Acc = **91.19%** | Test Error = **8.81%**
+  - **SAM (`ρ = 0.05`):** Test Acc = **92.94%** | Test Error = **7.06%** (**-1.75% Error**)
+
+![Table 3 EfficientNet-b7 Flowers-102](./02_Tac_Vu_2_Finetune_Pretrained/18_table3_effnet_b7_flowers102.png)
+
 ---
 
 ## Tác vụ 3: Học có nhiễu (*Learning with Noisy Labels* & Độ bền trước nhiễu)
@@ -121,11 +129,13 @@ Tài liệu này phân loại toàn bộ hình ảnh trong thư mục `SLIDE_REA
 ![Đường cong Test Accuracy với 20%, 40%, 60% Label Noise](./03_Tac_Vu_3_Hoc_Co_Nhieu/06_robustness_label_noise_20_40_60.png)
 ![Biểu đồ cột tổng hợp và LR Schedule Warmup + Cosine](./03_Tac_Vu_3_Hoc_Co_Nhieu/07_robustness_bar_and_lr_schedule.png)
 
-### Thí nghiệm 3C — Tái hiện Bảng 4 trên Server 156 (`ResNet-32`, `SGD` vs `SAM` vs `Bootstrap + SAM`)
+### Thí nghiệm 3C — Tái hiện Đầy đủ Bảng 4 trên Server 156 (`ResNet-32`, `20% / 40% / 60% / 80%` Noise)
 
-- **Cấu hình (`m-sharpness` micro-batch = 128, `batch_size = 256`, `lr = 0.1`, `wd = 5e-4`, `ρ = 0.1`, `200 epochs`):**
-  - **20% Label Noise:** `SGD` Final = **83.07%** (Best 85.51%) | `SAM` Final = **90.74%** (Best 90.87%) | **`Bootstrap + SAM`** Final = **92.11%** (Best 92.22%, Pseudo-label Clean Acc = 95.9%)
-  - **40% Label Noise:** `SGD` Final = **67.57%** (Best 82.06%) | **`SAM`** Final = **86.86%** (Best 87.42%, **+19.29%** vượt SGD)
+- **Cấu hình (`m-sharpness` micro-batch = 128, `batch_size = 256`, `lr = 0.1`, `wd = 5e-4`, `200 epochs`, `ρ = 0.1` cho 20–60% và `ρ = 0.05` cho 80%):**
+  - **20% Label Noise:** `SGD` = **83.07%** | `SAM` = **90.74%** | **`Bootstrap + SAM`** = **92.11%** (**+9.04%**)
+  - **40% Label Noise:** `SGD` = **67.57%** | `SAM` = **86.86%** | **`Bootstrap + SAM`** = **88.79%** (**+21.22%**)
+  - **60% Label Noise:** `SGD` = **47.73%** | `SAM` = **83.67%** | **`Bootstrap + SAM`** = **84.87%** (**+37.14%**)
+  - **80% Label Noise:** `SGD` = **25.65%** | `SAM` = **31.66%** | **`Bootstrap + SAM`** = **32.04%** (**+6.39%**)
 
 ![Table 4 Server 156 Learning Curves](./03_Tac_Vu_3_Hoc_Co_Nhieu/16_table4_server156_curves.png)
 ![Table 4 Server 156 Summary Bar Chart](./03_Tac_Vu_3_Hoc_Co_Nhieu/17_table4_server156_summary_bar.png)

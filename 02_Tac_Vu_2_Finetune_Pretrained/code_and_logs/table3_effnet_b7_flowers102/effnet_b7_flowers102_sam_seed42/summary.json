@@ -1,0 +1,20 @@
+{
+  "table": "table3",
+  "source": "kaggle_tesla_t4 (tendenho/sam-table-3-efficientnet-b7-finetune)",
+  "model": "EfficientNet-b7",
+  "dataset": "flowers102",
+  "method": "sam",
+  "rho": 0.05,
+  "steps": 1500,
+  "img_size": 380,
+  "batch_size": 128,
+  "micro_batch": 16,
+  "lr": 0.004,
+  "wd": 1e-05,
+  "seed": 42,
+  "final_test_acc": 92.94,
+  "final_test_err": 7.06,
+  "best_test_err": 7.06,
+  "paper_target_err": 0.81,
+  "elapsed_min": 321.8
+}

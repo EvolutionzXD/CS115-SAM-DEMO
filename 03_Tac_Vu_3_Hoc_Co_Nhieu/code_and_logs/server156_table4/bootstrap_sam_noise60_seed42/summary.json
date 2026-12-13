@@ -1,0 +1,21 @@
+{
+  "table": "table4",
+  "model": "ResNet-32",
+  "dataset": "CIFAR-10",
+  "method": "bootstrap_sam",
+  "noise_pct": 60,
+  "actual_noise_pct": 60.0,
+  "rho": 0.1,
+  "epochs": 200,
+  "batch_size": 256,
+  "micro_batch": 128,
+  "lr": 0.1,
+  "wd": 0.0005,
+  "seed": 42,
+  "paper_target_acc": 91.8,
+  "bootstrap_label_clean_acc": 85.8,
+  "best_test_acc": 84.92,
+  "final_test_acc": 84.87,
+  "elapsed_sec": 6742.5,
+  "num_params": 464154
+}
